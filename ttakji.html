@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>딱지 치기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="./index.html">← 처음으로</a>
+
+    <section class="card">
+      <h1 class="title-ttakji">딱지 치기</h1>
+
+      <ul class="toc">
+        <li><a href="#intro">개요</a></li>
+        <li><a href="#prepare">준비물</a></li>
+        <li><a href="#fold">딱지 접는 방법</a></li>
+        <li><a href="#rule">규칙</a></li>
+        <li><a href="#win">필승법</a></li>
+        <li><a href="#warning">주의사항</a></li>
+      </ul>
+</ul>
+
+<img src="ttakgi.png" alt="딱지치기" class="game-img">
+      <h2 id="intro">개요</h2>
+      <p>
+딱지치기는 종이를 접어 만든 딱지를 이용해 상대의 딱지를 뒤집는 우리나라 전통 놀이로, 간단하지만 기술과 힘 조절이 중요한 활동이다. 가위바위보로 순서를 정한 뒤, 진 사람이 딱지를 바닥에 놓고 이긴 사람이 자신의 딱지로 옆을 힘껏 내려쳐 바람을 일으켜 뒤집는다. 이를 ‘넘겨먹기’라고 하며, 성공하면 상대 딱지를 얻고 계속 공격할 수 있고 실패하면 차례가 넘어간다.
+      </p>
+
+      <h2 id="prepare">준비물</h2>
+      <p>
+색종이나 신문지, A4용지 등으로 만든 딱지, 평평하고 단단한 바닥
+      </p>
+
+      <h2 id="fold">딱지 접는 방법</h2>
+     <img src="ddakjihow.png" alt="딱지 접는 방법" class="game-img"> 
+      <p>
+1. 종이 2장(A4 또는 색종이)을 준비하고, 더 단단하게 하려면 4장을 사용한다.
+
+2. 각 종이를 3등분으로 접어 길쭉한 직사각형 모양으로 만든다.
+
+3. 양쪽 끝을 삼각형 모양으로 접는다.
+
+4. 두 종이를 겹쳐 아래쪽 종이의 삼각 끝부터 안쪽으로 차례로 접고, 마지막 끝은 삼각 사이에 넣어 완성한다. (종이 방향을 같게 맞추는 것이 중요하다)
+      </p>
+
+      <h2 id="rule">규칙</h2>
+      <p>
+가위바위보로 순서를 정해 번갈아 가며 진행한다. 진 사람이 딱지를 바닥에 놓고, 이긴 사람이 자신의 딱지로 옆을 내려쳐 뒤집는다. 이때 오른손잡이는 왼발, 왼손잡이는 오른발을 딱지 옆에 두고 치며, 발을 바짝 붙일수록 바람이 강해진다. 상대 딱지를 뒤집으면 해당 딱지를 가져가고 한 번 더 기회를 가지며, 실패하면 다음 사람에게 차례가 넘어간다. 정해진 횟수나 시간 동안 진행하거나, 한 사람이 모든 딱지를 가져갈 때까지 이어갈 수 있다.
+      </p>
+
+      <h2 id="win">필승법</h2>
+      <p>
+- 딱지는 단순한 힘이 아니라 바람의 길과 타격 지점을 정확히 파악해야 한다.
+
+- 공기 압축 타격: 상대 딱지의 정중앙을 치기보다 가장자리나 틈새를 노린다. 자신의 딱지로 공기를 압축하여 상대 딱지 밑으로 밀어 넣으면, 그 공기압이 딱지를 들어 올려 쉽게 뒤집힌다.
+
+- 체중 실어치기: 팔의 힘만 쓰는 것이 아니라 다리를 넓게 벌리고 무게 중심을 아래로 두어 온몸의 체중을 딱지에 실어 내리친다.
+
+- 딱지의 최적화: 규정에 어긋나지 않는 선에서 딱지를 최대한 단단하고 얇게 접어 공기 저항을 줄인다. 또한, 수비 시에는 딱지를 살짝 구부려 바닥과의 밀착력을 높여 방어력을 강화한다.
+      </p>
+
+      <h2 id="warning">주의사항</h2>
+      <p>
+딱지를 칠 때 손목에 무리가 가지 않도록 하고, 너무 강하게 내려치지 않도록 주의한다. 발과 손이 부딪히지 않게 거리를 유지하며, 딱지를 일부러 밟는 행동은 공정성을 해칠 수 있으므로 주의한다.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.toc a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const id = this.getAttribute('href').substring(1);
+        const target = document.getElementById(id);
+
+        if (target) {
+          e.preventDefault();
+
+          document.querySelectorAll('.toc a').forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+
+          target.scrollIntoView({ behavior: 'smooth' });
+
+          target.classList.add('highlight');
+
+          setTimeout(() => {
+            target.classList.remove('highlight');
+          }, 1000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

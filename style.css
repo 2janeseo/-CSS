@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Moirai+One&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
+:root {
+  --bg-main: #F5EBDD;
+  --bg-card: #FFF7ED;
+  --primary: #E05A4F;
+  --primary-dark: #C9473A;
+  --yellow: #F2C94C;
+  --mint: #6FCF97;
+  --blue: #56CCF2;
+  --purple: #BB6BD9;
+  --text-main: #2C2C2C;
+  --text-sub: #6B6B6B;
+}
+
+/* 기본 초기화 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 부드러운 스크롤 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 전체 배경 */
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.8;
+}
+
+/* 페이지 영역 */
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+/* 카드 */
+.card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 40px;
+}
+
+/* 🔥 기본 제목 (상세페이지용) */
+h1 {
+  font-family: "Noto Sans KR", sans-serif;
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: var(--primary);
+
+  opacity: 0;
+  transform: translateY(30px);
+  animation: titleFade 1s ease forwards;
+}
+
+/* 🔥 랜딩페이지 제목만 */
+.main-title {
+  font-family: 'Moirai One', cursive;
+  font-size: 110px; 
+  letter-spacing: -2px;
+  margin-bottom: 40px;
+  color: var(--primary);
+
+  opacity: 0;
+  transform: translateY(30px);
+  animation: titleFade 1s ease forwards;
+}
+
+/* 소제목 */
+h2 {
+  font-size: 24px;
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: var(--primary-dark);
+}
+
+/* 본문 */
+p {
+  white-space: pre-line;
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: var(--text-main);
+}
+
+/* 상단 메뉴 */
+.menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: nowrap;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+/* ⭐ 메뉴 버튼처럼 */
+.menu-item > a {
+  padding: 16px 28px;
+  border-radius: 30px;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;   /* ⭐ 줄바꿈 방지 */
+}
+
+
+/* hover */
+.menu-item > a:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+/* 뒤로가기 */
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: inherit;  
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.back:hover {
+  color: var(--primary-dark);
+}
+
+/* 목차 */
+.toc {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+  list-style: none;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.toc li {
+  margin: 0;
+}
+
+.toc a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.toc a:hover {
+  opacity: 0.6;
+}
+
+.toc a.active {
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--primary-dark);
+}
+
+/* 하이라이트 효과 */
+@keyframes highlight {
+  0% { background: rgba(224, 90, 79, 0.25); }
+  100% { background: transparent; }
+}
+
+.highlight {
+  animation: highlight 1s ease;
+}
+
+/* 타이틀 애니메이션 */
+@keyframes titleFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 드롭다운 메뉴 */
+.menu-item {
+  position: relative;
+}
+
+.menu-item > a {
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* 드롭다운 */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--bg-card);
+  min-width: 180px;
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.submenu a {
+  display: block;
+  padding: 10px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.submenu a:hover {
+  background: var(--bg-main);
+}
+
+/* hover 시 드롭다운 */
+.menu-item:hover .submenu {
+  display: block;
+}
+
+/* 🎨 메뉴 & 제목 색상 각각 */
+.menu-gonggi > a,
+.title-gonggi {
+  color: var(--blue);
+}
+
+.menu-mugunghwa > a,
+.title-mugunghwa {
+  color: var(--mint);
+}
+
+.menu-ttakji > a,
+.title-ttakji {
+  color: var(--primary);
+}
+
+.menu-sugeon > a,
+.title-sugeon {
+  color: var(--yellow);
+}
+
+.menu-police > a,
+.title-police {
+  color: var(--purple);
+}
+.main-title {
+  font-family: 'Moirai One', cursive;
+  font-size: 110px;
+  letter-spacing: -2px;
+  color: var(--primary);
+
+  background: #E8A4A8;   /* ⭐ 핑크 박스 */
+  display: inline-block;
+  padding: 30px 50px;
+  border-radius: 10px;
+}
+.menu-gonggi > a {
+  background: var(--blue);
+  color: white;
+}
+
+.menu-mugunghwa > a {
+  background: var(--mint);
+  color: white;
+}
+
+.menu-ttakji > a {
+  background: var(--primary);
+  color: white;
+}
+
+.menu-sugeon > a {
+  background: var(--yellow);
+  color: white;   /* ⭐ 이걸로 변경 */
+}
+
+.menu-police > a {
+  background: var(--purple);
+  color: white;
+}
+.intro-text {
+  max-width: 900px;
+  margin: 50px auto 0;
+  font-size: 20px;
+  line-height: 2;
+  color: #D99294;   /* ⭐ 핑크 박스 색이랑 맞춤 */
+  text-align: left;
+  white-space: pre-line;
+}
+/* 핑크 박스 */
+.title-box {
+  background: #D99294;
+  padding: 40px 20px;
+  border-radius: 20px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* 제목 */
+.title-box h1 {
+  margin: 0;
+  color: #E05A4F;
+}
+
+/* 붉은 소제목 */
+.subtitle-red {
+  margin-top: 10px;
+  font-size: 18px;
+  color: #C9473A;
+  letter-spacing: 1px;
+}
+.title-gonggi::after,
+.title-mugunghwa::after,
+.title-ttakji::after,
+.title-sugeon::after,
+.title-police::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #C9473A;
+  margin: 12px 0 0;
+}
+.card h2 {
+  border-top: 2px solid #E05A4F;   /* 위에 선 */
+  padding-top: 20px;
+  margin-top: 40px;
+}
+.toc li {
+  position: relative;
+  padding: 0 15px;
+}
+
+/* 각 항목 사이 세로선 */
+.toc li::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 18px;
+  background: #C9473A;
+}
+
+/* 마지막 항목은 선 제거 */
+.toc li:last-child::after {
+  display: none;
+}
+.title-gonggi,
+.title-mugunghwa,
+.title-ttakji,
+.title-sugeon,
+.title-police {
+  font-family: 'Moirai One', sans-serif;  /* ⭐ 여기 핵심 */
+  font-size: 84px;                        /* 크기도 같이 키우기 */
+}
+
+  
+  
+
+.card {
+  overflow: hidden;
+}
+.landing-img {
+  width: 500px !important;
+  height: 200px !important;
+  object-fit: cover;
+  display: block;
+  margin: 30px auto;
+  border-radius: 16px;
+}
+.game-img {
+  width: 100%;
+  max-width: 600px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 12px;
+}
